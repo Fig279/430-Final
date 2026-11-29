@@ -276,7 +276,7 @@ nav a:visited {
 
 /* drag feedback */
 .applicationCard.dragging {
-    opacity: 0.5;
+    opacity: 0.8;
 }
 
 .boardColumn.dragOver {
