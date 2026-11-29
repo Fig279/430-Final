@@ -27,11 +27,12 @@ const ApplicationCard = (props) => {
     const handleDragStart = (e) => {
         e.dataTransfer.setData('application/x-job-card', application._id);
         e.dataTransfer.effectAllowed = 'move';
+        props.onDragStart(application._id);
     };
 
     if(editing) {
         return (
-            <div className="applicationCard editing">
+            <div className="applicationCard editing" data-id={application._id}>
                 <input type="text" value={company} onChange={(e) => setCompany(e.target.value)} />
                 <input type="text" value={role} onChange={(e) => setRole(e.target.value)} />
                 <select value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -48,7 +49,13 @@ const ApplicationCard = (props) => {
     }
 
     return (
-        <div className="applicationCard" draggable="true" onDragStart={handleDragStart}>
+        <div
+            className={props.isDragging ? 'applicationCard dragging' : 'applicationCard'}
+            data-id={application._id}
+            draggable="true"
+            onDragStart={handleDragStart}
+            onDragEnd={props.onDragEnd}
+        >
             <h4 className="cardCompany">{application.company}</h4>
             <p className="cardRole">{application.role}</p>
             {application.notes && <p className="cardNotes">{application.notes}</p>}

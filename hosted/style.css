@@ -273,3 +273,13 @@ nav a:visited {
 .applicationCard[draggable="true"] {
     cursor: grab;
 }
+
+/* drag feedback */
+.applicationCard.dragging {
+    opacity: 0.5;
+}
+
+.boardColumn.dragOver {
+    background: #cbd2d9;
+    outline: 2px dashed #1e3a8a;
+}

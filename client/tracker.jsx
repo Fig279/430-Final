@@ -33,11 +33,30 @@ const App = () => {
         });
     };
 
-    // move a card to another column, server puts it at the bottom
-    const moveApplication = (id, status) => {
+    // move a card right away, then tell the server and reload if it refuses
+    const moveApplication = (id, status, index) => {
         helper.hideError();
-        helper.sendPost('/moveApplication', {id, status}, (result) => {
-            if(!result.error) {
+
+        setApplications((current) => {
+            const moved = current.find((app) => app._id === id);
+            if(!moved) {
+                return current;
+            }
+
+            // index counts cards in the target column, so find the card it goes before
+            const others = current.filter((app) => app._id !== id);
+            const before = others.filter((app) => app.status === status)[index];
+            const updated = {...moved, status};
+
+            if(!before) {
+                return [...others, updated];
+            }
+            const at = others.indexOf(before);
+            return [...others.slice(0, at), updated, ...others.slice(at)];
+        });
+
+        helper.sendPost('/moveApplication', {id, status, index}, (result) => {
+            if(result.error) {
                 loadApplications();
             }
         });
