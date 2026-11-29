@@ -33,6 +33,16 @@ const App = () => {
         });
     };
 
+    // move a card to another column, server puts it at the bottom
+    const moveApplication = (id, status) => {
+        helper.hideError();
+        helper.sendPost('/moveApplication', {id, status}, (result) => {
+            if(!result.error) {
+                loadApplications();
+            }
+        });
+    };
+
     // ask first, then remove the card and reload
     const deleteApplication = (id) => {
         if(!window.confirm('Delete this application?')) {
@@ -86,6 +96,7 @@ const App = () => {
                     <PipelineBoard
                         applications={applications}
                         onSave={saveApplication}
+                        onMove={moveApplication}
                         onDelete={deleteApplication}
                     />
                 </div>

@@ -268,3 +268,8 @@ nav a:visited {
     display: inline-block;
     text-decoration: none;
 }
+
+/* draggable cards */
+.applicationCard[draggable="true"] {
+    cursor: grab;
+}

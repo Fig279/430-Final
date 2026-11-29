@@ -23,6 +23,12 @@ const ApplicationCard = (props) => {
         props.onSave({id: application._id, company, role, status, notes}, () => setEditing(false));
     };
 
+    // store the card id so the column it lands on knows which card moved
+    const handleDragStart = (e) => {
+        e.dataTransfer.setData('application/x-job-card', application._id);
+        e.dataTransfer.effectAllowed = 'move';
+    };
+
     if(editing) {
         return (
             <div className="applicationCard editing">
@@ -42,7 +48,7 @@ const ApplicationCard = (props) => {
     }
 
     return (
-        <div className="applicationCard">
+        <div className="applicationCard" draggable="true" onDragStart={handleDragStart}>
             <h4 className="cardCompany">{application.company}</h4>
             <p className="cardRole">{application.role}</p>
             {application.notes && <p className="cardNotes">{application.notes}</p>}
