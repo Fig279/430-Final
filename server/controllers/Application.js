@@ -20,6 +20,29 @@ const isAtFreeLimit = async (ownerId) => {
   return activeCount >= FREE_ACTIVE_LIMIT;
 };
 
+// true when a rejected card moving into the pipeline would pass the free cap
+const reactivationBlocked = async (ownerId, oldStatus, newStatus) => {
+  const reactivating = oldStatus === 'Rejected' && newStatus && newStatus !== 'Rejected';
+  return reactivating && isAtFreeLimit(ownerId);
+};
+
+// order value that puts a card at the bottom of a column
+const nextOrder = async (ownerId, status) => {
+  const last = await Application.findOne({ owner: ownerId, status })
+    .sort({ order: -1 }).select('order').lean().exec();
+  return last ? last.order + 1 : 0;
+};
+
+// write ids into a column in the given order, order becomes 0, 1, 2...
+const saveColumnOrder = (ownerId, status, orderedIds) => Application.bulkWrite(
+  orderedIds.map((id, index) => ({
+    updateOne: {
+      filter: { _id: id, owner: ownerId },
+      update: { $set: { status, order: index } },
+    },
+  })),
+);
+
 // render the tracker page, react loads the applications
 const trackerPage = (req, res) => {
   return res.render('app');
@@ -48,6 +71,7 @@ const makeApplication = async (req, res) => {
       company,
       role,
       status,
+      order: await nextOrder(owner, status),
       owner,
     });
     await newApplication.save();
@@ -61,12 +85,12 @@ const makeApplication = async (req, res) => {
   }
 };
 
-// json list of the logged in user's applications
+// json list of the logged in user's applications, in board order
 const getApplications = async (req, res) => {
   try {
     // owner in the query so users only see their own cards
     const query = { owner: req.session.account._id };
-    const docs = await Application.find(query).sort({ createdDate: 1 }).lean().exec();
+    const docs = await Application.find(query).sort({ order: 1, createdDate: 1 }).lean().exec();
 
     return res.json({ applications: docs.map(Application.toAPI) });
   } catch (err) {
@@ -95,9 +119,13 @@ const updateApplication = async (req, res) => {
     }
 
     // moving a rejected card back into the pipeline makes it active again
-    const reactivating = application.status === 'Rejected' && status && status !== 'Rejected';
-    if (reactivating && await isAtFreeLimit(owner)) {
+    if (await reactivationBlocked(owner, application.status, status)) {
       return res.status(403).json({ error: LIMIT_MESSAGE });
+    }
+
+    // a new column puts the card at the bottom of it
+    if (status !== undefined && status !== application.status) {
+      application.order = await nextOrder(owner, status);
     }
 
     if (company !== undefined) application.company = company;
@@ -114,6 +142,62 @@ const updateApplication = async (req, res) => {
       return res.status(400).json({ error: 'Invalid application data!' });
     }
     return res.status(500).json({ error: 'An error occured updating application!' });
+  }
+};
+
+// move a card to a status and position, then renumber the columns it touches
+const moveApplication = async (req, res) => {
+  const { id, status, index } = req.body;
+  const owner = req.session.account._id;
+
+  if (!id) {
+    return res.status(400).json({ error: 'Application id is required!' });
+  }
+
+  if (!Application.STATUSES.includes(status)) {
+    return res.status(400).json({ error: 'Invalid status!' });
+  }
+
+  // no index means the bottom of the column
+  if (index !== undefined && !(Number.isInteger(index) && index >= 0)) {
+    return res.status(400).json({ error: 'Invalid position!' });
+  }
+
+  try {
+    const application = await Application.findOne({ _id: id, owner }).exec();
+    if (!application) {
+      return res.status(404).json({ error: 'Application not found!' });
+    }
+
+    if (await reactivationBlocked(owner, application.status, status)) {
+      return res.status(403).json({ error: LIMIT_MESSAGE });
+    }
+
+    // other cards in the target column, without the moved one
+    const targetCards = await Application.find({ owner, status, _id: { $ne: application._id } })
+      .sort({ order: 1, createdDate: 1 }).select('_id').lean().exec();
+    const targetIds = targetCards.map((card) => card._id);
+
+    // splice clamps an index past the end to the bottom
+    targetIds.splice(index === undefined ? targetIds.length : index, 0, application._id);
+
+    const oldStatus = application.status;
+    await saveColumnOrder(owner, status, targetIds);
+
+    // close the gap in the column the card left
+    if (oldStatus !== status) {
+      const oldCards = await Application.find({ owner, status: oldStatus })
+        .sort({ order: 1, createdDate: 1 }).select('_id').lean().exec();
+      await saveColumnOrder(owner, oldStatus, oldCards.map((card) => card._id));
+    }
+
+    return res.json({ message: 'Application moved!' });
+  } catch (err) {
+    console.log(err);
+    if (err.name === 'CastError') {
+      return res.status(400).json({ error: 'Invalid application id!' });
+    }
+    return res.status(500).json({ error: 'An error occured moving application!' });
   }
 };
 
@@ -146,5 +230,6 @@ module.exports = {
   makeApplication,
   getApplications,
   updateApplication,
+  moveApplication,
   deleteApplication,
 };

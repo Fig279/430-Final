@@ -15,6 +15,7 @@ const router = (app) => {
   app.get('/getApplications', mid.requiresLogin, controllers.Application.getApplications);
   app.post('/tracker', mid.requiresLogin, controllers.Application.makeApplication);
   app.post('/updateApplication', mid.requiresLogin, controllers.Application.updateApplication);
+  app.post('/moveApplication', mid.requiresLogin, controllers.Application.moveApplication);
   app.post('/deleteApplication', mid.requiresLogin, controllers.Application.deleteApplication);
 
   app.get('/getAccountInfo', mid.requiresLogin, controllers.Account.getAccountInfo);
