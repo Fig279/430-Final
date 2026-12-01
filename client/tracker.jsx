@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import ApplicationForm from './components/ApplicationForm.jsx';
 import PipelineBoard from './components/PipelineBoard.jsx';
 import AccountPage from './components/AccountPage.jsx';
+import StatsPanel from './components/StatsPanel.jsx';
 import helper from './helper.js';
 
 // top level component, owns the application list and account info
@@ -104,12 +105,14 @@ const App = () => {
             <div className="tabs">
                 <button className={view === 'board' ? 'tab active' : 'tab'}
                     onClick={() => setView('board')}>Board</button>
+                <button className={view === 'stats' ? 'tab active' : 'tab'}
+                    onClick={() => setView('stats')}>Stats</button>
                 <button className={view === 'account' ? 'tab active' : 'tab'}
                     onClick={() => setView('account')}>Account</button>
                 <span className="usage">{usage}</span>
             </div>
 
-            {view === 'board' ? (
+            {view === 'board' && (
                 <div>
                     <ApplicationForm onAdded={loadApplications} />
                     <PipelineBoard
@@ -119,7 +122,15 @@ const App = () => {
                         onDelete={deleteApplication}
                     />
                 </div>
-            ) : (
+            )}
+            {view === 'stats' && (
+                <StatsPanel
+                    applications={applications}
+                    isPremium={Boolean(account && account.isPremium)}
+                    onUpgrade={togglePremium}
+                />
+            )}
+            {view === 'account' && (
                 <AccountPage account={account} activeCount={activeCount} onTogglePremium={togglePremium} />
             )}
         </div>

@@ -276,10 +276,95 @@ nav a:visited {
 
 /* drag feedback */
 .applicationCard.dragging {
-    opacity: 0.8;
+    opacity: 0.5;
 }
 
 .boardColumn.dragOver {
     background: #cbd2d9;
     outline: 2px dashed #1e3a8a;
+}
+
+/* stats panel */
+.statsPanel {
+    max-width: 640px;
+}
+
+.statsPanel.locked {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 24px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.statsPanel.locked h2,
+.statsPanel.locked p {
+    margin: 0;
+}
+
+.statTiles {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.statTile {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.statValue {
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.statLabel {
+    color: #52606d;
+    font-size: 0.9em;
+}
+
+.statBars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.statBarRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.statBarLabel {
+    width: 80px;
+}
+
+.statBarTrack {
+    flex: 1;
+    height: 12px;
+    background: #e4e7eb;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.statBarFill {
+    height: 100%;
+    background: #1e3a8a;
+}
+
+.statBarCount {
+    width: 24px;
+    text-align: right;
 }
