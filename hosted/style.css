@@ -215,8 +215,27 @@ nav a:visited {
 }
 
 /* account page */
+/* shared frame for the stats and account pages */
+.statsPanel,
+.accountPage {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #d9dee3;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.statsPanel h2,
+.accountPage h2 {
+    margin-top: 0;
+}
+
 .accountPage {
     max-width: 420px;
+}
+
+.accountPage > :last-child {
+    margin-bottom: 0;
 }
 
 .planCard,
@@ -226,9 +245,8 @@ nav a:visited {
     gap: 8px;
     margin-bottom: 24px;
     padding: 16px;
-    background: #fff;
+    background: #f4f5f7;
     border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .planCard h3,
@@ -276,7 +294,7 @@ nav a:visited {
 
 /* drag feedback */
 .applicationCard.dragging {
-    opacity: 0.5;
+    opacity: 0.8;
 }
 
 .boardColumn.dragOver {
@@ -294,10 +312,6 @@ nav a:visited {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 24px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .statsPanel.locked h2,
@@ -316,9 +330,8 @@ nav a:visited {
     display: flex;
     flex-direction: column;
     padding: 16px;
-    background: #fff;
+    background: #f4f5f7;
     border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .statValue {
@@ -336,9 +349,8 @@ nav a:visited {
     flex-direction: column;
     gap: 8px;
     padding: 16px;
-    background: #fff;
+    background: #f4f5f7;
     border-radius: 8px;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
 }
 
 .statBarRow {
@@ -354,7 +366,7 @@ nav a:visited {
 .statBarTrack {
     flex: 1;
     height: 12px;
-    background: #e4e7eb;
+    background: #d9dee3;
     border-radius: 6px;
     overflow: hidden;
 }
