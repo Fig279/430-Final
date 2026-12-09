@@ -1,3 +1,2 @@
-/* tailwind input, no preflight yet so the current styles stay intact */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+/* tailwind input, includes the base reset and every utility */
+@import "tailwindcss";

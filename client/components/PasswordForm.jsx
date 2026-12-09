@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import helper from '../helper.js';
+import { inputClass, primaryButton, insetClass } from '../styles.js';
 
 // change password form, needs the current password
 const PasswordForm = () => {
@@ -30,16 +31,18 @@ const PasswordForm = () => {
     };
 
     return (
-        <form id="passwordForm" onSubmit={handleSubmit} className="accountForm">
-            <h3>Change password</h3>
-            <input type="password" placeholder="Current password" value={pass}
+        <form id="passwordForm" onSubmit={handleSubmit} className={`${insetClass} space-y-3`}>
+            <h3 className="text-sm font-semibold text-slate-900">Change password</h3>
+            <input className={inputClass} type="password" placeholder="Current password" value={pass}
                 onChange={(e) => setPass(e.target.value)} />
-            <input type="password" placeholder="New password" value={newPass}
+            <input className={inputClass} type="password" placeholder="New password" value={newPass}
                 onChange={(e) => setNewPass(e.target.value)} />
-            <input type="password" placeholder="Confirm new password" value={newPass2}
+            <input className={inputClass} type="password" placeholder="Confirm new password" value={newPass2}
                 onChange={(e) => setNewPass2(e.target.value)} />
-            <input className="formSubmit" type="submit" value="Change password" />
-            {message && <p className="successMessage">{message}</p>}
+            <div className="flex items-center gap-3">
+                <input className={`${primaryButton} cursor-pointer`} type="submit" value="Change password" />
+                {message && <p className="text-sm font-medium text-emerald-600">{message}</p>}
+            </div>
         </form>
     );
 };

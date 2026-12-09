@@ -10,27 +10,6 @@ body {
     color: #1f2933;
 }
 
-nav {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 0 24px;
-    height: 56px;
-    background: #1e3a8a;
-}
-
-nav a,
-nav a:visited {
-    color: #fff;
-    text-decoration: none;
-}
-
-.brand {
-    font-weight: 700;
-    font-size: 1.2em;
-    margin-right: auto;
-}
-
 .mainForm {
     display: flex;
     flex-direction: column;
@@ -58,21 +37,7 @@ nav a:visited {
     display: none;
 }
 
-/* add application form */
-.applicationForm {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 24px;
-}
-
-.applicationForm input[type="text"],
-.applicationForm select {
-    padding: 8px 10px;
-    border: 1px solid #cbd2d9;
-    border-radius: 6px;
-}
-
+/* shared submit button */
 .formSubmit {
     padding: 8px 16px;
     border: none;
@@ -184,34 +149,6 @@ nav a:visited {
     border: 1px solid #cbd2d9;
     border-radius: 4px;
     font: inherit;
-}
-
-/* tabs and usage */
-.tabs {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 20px;
-}
-
-.tab {
-    padding: 6px 16px;
-    border: 1px solid #cbd2d9;
-    border-radius: 6px;
-    background: #fff;
-    cursor: pointer;
-}
-
-.tab.active {
-    background: #1e3a8a;
-    border-color: #1e3a8a;
-    color: #fff;
-}
-
-.usage {
-    margin-left: auto;
-    color: #52606d;
-    font-size: 0.9em;
 }
 
 /* account page */

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ApplicationCard from './ApplicationCard.jsx';
 import { STATUSES } from '../statuses.js';
+import { statusStyles } from '../styles.js';
 
 // one column per status, cards can be dropped on a column at any position
 const PipelineBoard = (props) => {
@@ -49,10 +50,14 @@ const PipelineBoard = (props) => {
 
     const columns = STATUSES.map((status) => {
         const cards = props.applications.filter((app) => app.status === status);
+        const base = 'min-h-48 rounded-xl p-3 transition';
+        const columnClass = overStatus === status
+            ? `${base} bg-indigo-50 ring-2 ring-indigo-400`
+            : `${base} bg-slate-100 ring-1 ring-slate-200`;
 
         return (
             <div
-                className={overStatus === status ? 'boardColumn dragOver' : 'boardColumn'}
+                className={columnClass}
                 key={status}
                 onDragOver={(e) => {
                     e.preventDefault();
@@ -61,27 +66,37 @@ const PipelineBoard = (props) => {
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, status)}
             >
-                <h3 className="columnHeader">
-                    {status} <span className="columnCount">{cards.length}</span>
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
+                    <span className={`h-2.5 w-2.5 rounded-full ${statusStyles[status].dot}`}></span>
+                    {status}
+                    <span className="ml-auto rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-500 ring-1 ring-slate-200">
+                        {cards.length}
+                    </span>
                 </h3>
-                {cards.length === 0 && <p className="columnEmpty">Nothing here yet</p>}
-                {cards.map((app) => (
-                    <ApplicationCard
-                        key={app._id}
-                        application={app}
-                        isDragging={draggingId === app._id}
-                        onDragStart={setDraggingId}
-                        onDragEnd={clearDrag}
-                        onSave={props.onSave}
-                        onDelete={props.onDelete}
-                    />
-                ))}
+                <div className="space-y-2">
+                    {cards.length === 0 && (
+                        <p className="rounded-lg border border-dashed border-slate-300 py-6 text-center text-xs text-slate-400">
+                            No applications
+                        </p>
+                    )}
+                    {cards.map((app) => (
+                        <ApplicationCard
+                            key={app._id}
+                            application={app}
+                            isDragging={draggingId === app._id}
+                            onDragStart={setDraggingId}
+                            onDragEnd={clearDrag}
+                            onSave={props.onSave}
+                            onDelete={props.onDelete}
+                        />
+                    ))}
+                </div>
             </div>
         );
     });
 
     return (
-        <div className="pipelineBoard">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3 xl:grid-cols-5">
             {columns}
         </div>
     );

@@ -5,18 +5,24 @@
   <title>Job Tracker</title>
   <link rel="shortcut icon" href="/assets/img/favicon.png"/>
   <link rel="stylesheet" type="text/css" href="/assets/tailwind.css"/>
-  <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
 </head>
-<body>
-  <nav>
-    <a class="brand uppercase tracking-wider" href="/login">Job Tracker</a>
-    <div class="navlink"><a id="loginButton" href="/login">Login</a></div>
-    <div class="navlink"><a id="signupButton" href="/signup">Sign up</a></div>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <nav class="bg-slate-900">
+    <div class="mx-auto flex h-14 max-w-7xl items-center gap-2 px-6">
+      <a class="mr-auto flex items-center gap-2 text-lg font-semibold tracking-tight text-white" href="/login">
+        <span class="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-500 text-sm font-bold">J</span>
+        Job Tracker
+      </a>
+      <a id="loginButton" class="rounded-md px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-800" href="/login">Login</a>
+      <a id="signupButton" class="rounded-md bg-indigo-500 px-3 py-1.5 text-sm font-medium text-white hover:bg-indigo-400" href="/signup">Sign up</a>
+    </div>
   </nav>
 
-  <section id="content"></section>
+  <main class="mx-auto max-w-md px-6 py-16">
+    <section id="content"></section>
+  </main>
 
-  <div id="errorBanner" class="hidden">
+  <div id="errorBanner" class="hidden fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-rose-600 px-5 py-3 text-sm font-medium text-white shadow-lg">
     <span id="errorMessage"></span>
   </div>
   <script src="/assets/loginBundle.js"></script>

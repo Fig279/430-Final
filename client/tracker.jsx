@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import ApplicationForm from './components/ApplicationForm.jsx';
 import PipelineBoard from './components/PipelineBoard.jsx';
 import AccountPage from './components/AccountPage.jsx';
 import StatsPanel from './components/StatsPanel.jsx';
+import UsageMeter from './components/UsageMeter.jsx';
 import helper from './helper.js';
 
 // top level component, owns the application list and account info
@@ -93,23 +94,23 @@ const App = () => {
     // rejected cards do not count toward the free cap
     const activeCount = applications.filter((app) => app.status !== 'Rejected').length;
 
-    let usage = '';
-    if(account) {
-        usage = account.isPremium
-            ? `${activeCount} active, premium`
-            : `${activeCount} / ${account.activeLimit} active`;
-    }
+    // segmented control, the active tab is raised
+    const tabClass = (name) => {
+        const base = 'rounded-md px-4 py-1.5 text-sm font-medium transition';
+        return view === name
+            ? `${base} bg-white text-slate-900 shadow-sm`
+            : `${base} text-slate-600 hover:text-slate-900`;
+    };
 
     return (
-        <div id="trackerRoot">
-            <div className="tabs">
-                <button className={view === 'board' ? 'tab active' : 'tab'}
-                    onClick={() => setView('board')}>Board</button>
-                <button className={view === 'stats' ? 'tab active' : 'tab'}
-                    onClick={() => setView('stats')}>Stats</button>
-                <button className={view === 'account' ? 'tab active' : 'tab'}
-                    onClick={() => setView('account')}>Account</button>
-                <span className="usage">{usage}</span>
+        <div>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex rounded-lg bg-slate-200 p-1">
+                    <button className={tabClass('board')} onClick={() => setView('board')}>Board</button>
+                    <button className={tabClass('stats')} onClick={() => setView('stats')}>Stats</button>
+                    <button className={tabClass('account')} onClick={() => setView('account')}>Account</button>
+                </div>
+                <UsageMeter account={account} activeCount={activeCount} />
             </div>
 
             {view === 'board' && (

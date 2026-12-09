@@ -2,6 +2,7 @@ import { useState } from 'react';
 import helper from '../helper.js';
 import { STATUSES } from '../statuses.js';
 import { todayInputValue } from '../dates.js';
+import { inputClass, labelClass, primaryButton, panelClass } from '../styles.js';
 
 // form for adding an application, onAdded runs after the server accepts it
 const ApplicationForm = (props) => {
@@ -39,26 +40,41 @@ const ApplicationForm = (props) => {
             name="applicationForm"
             action="/tracker"
             method="POST"
-            className="applicationForm"
+            className={`${panelClass} mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-12`}
         >
-            <input type="text" placeholder="Company" value={company}
-                onChange={(e) => setCompany(e.target.value)} />
-            <input type="text" placeholder="Role" value={role}
-                onChange={(e) => setRole(e.target.value)} />
-            <select value={status} onChange={(e) => setStatus(e.target.value)}>
-                {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-            </select>
-            <label className="dateField">
+            <h2 className="text-sm font-semibold text-slate-900 sm:col-span-2 lg:col-span-12">
+                Add an application
+            </h2>
+            <label className={`${labelClass} lg:col-span-4`}>
+                Company
+                <input className={`${inputClass} mt-1`} type="text" placeholder="Acme Corp" value={company}
+                    onChange={(e) => setCompany(e.target.value)} />
+            </label>
+            <label className={`${labelClass} lg:col-span-4`}>
+                Role
+                <input className={`${inputClass} mt-1`} type="text" placeholder="Frontend Developer" value={role}
+                    onChange={(e) => setRole(e.target.value)} />
+            </label>
+            <label className={`${labelClass} lg:col-span-4`}>
+                Status
+                <select className={`${inputClass} mt-1`} value={status}
+                    onChange={(e) => setStatus(e.target.value)}>
+                    {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+            </label>
+            <label className={`${labelClass} lg:col-span-3`}>
                 Applied (optional)
-                <input type="date" value={appliedDate}
+                <input className={`${inputClass} mt-1`} type="date" value={appliedDate}
                     onChange={(e) => setAppliedDate(e.target.value)} />
             </label>
-            <label className="dateField">
+            <label className={`${labelClass} lg:col-span-3`}>
                 Follow up (optional)
-                <input type="date" value={followUpDate}
+                <input className={`${inputClass} mt-1`} type="date" value={followUpDate}
                     onChange={(e) => setFollowUpDate(e.target.value)} />
             </label>
-            <input className="formSubmit" type="submit" value="Add application" />
+            <div className="flex items-end justify-end sm:col-span-2 lg:col-span-6">
+                <input className={`${primaryButton} cursor-pointer`} type="submit" value="Add application" />
+            </div>
         </form>
     );
 };

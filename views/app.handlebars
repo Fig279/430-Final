@@ -5,17 +5,23 @@
   <title>Job Tracker</title>
   <link rel="shortcut icon" href="/assets/img/favicon.png"/>
   <link rel="stylesheet" type="text/css" href="/assets/tailwind.css"/>
-  <link rel="stylesheet" type="text/css" href="/assets/style.css"/>
 </head>
-<body>
-  <nav>
-    <a class="brand uppercase tracking-wider" href="/tracker">Job Tracker</a>
-    <div class="navlink"><a href="/logout">Log out</a></div>
+<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+  <nav class="bg-slate-900">
+    <div class="mx-auto flex h-14 max-w-7xl items-center gap-4 px-6">
+      <a class="mr-auto flex items-center gap-2 text-lg font-semibold tracking-tight text-white" href="/tracker">
+        <span class="flex h-7 w-7 items-center justify-center rounded-md bg-indigo-500 text-sm font-bold">J</span>
+        Job Tracker
+      </a>
+      <a class="rounded-md border border-slate-600 px-3 py-1.5 text-sm text-slate-200 hover:bg-slate-800" href="/logout">Log out</a>
+    </div>
   </nav>
 
-  <section id="app"></section>
+  <main class="mx-auto max-w-7xl px-6 py-8">
+    <section id="app"></section>
+  </main>
 
-  <div id="errorBanner" class="hidden">
+  <div id="errorBanner" class="hidden fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-lg bg-rose-600 px-5 py-3 text-sm font-medium text-white shadow-lg">
     <span id="errorMessage"></span>
   </div>
   <script src="/assets/appBundle.js"></script>
