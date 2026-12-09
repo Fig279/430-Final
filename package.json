@@ -4,14 +4,15 @@
   "description": "Job application tracker with a drag and drop pipeline board",
   "main": "./server/app.js",
   "scripts": {
-    "build": "webpack",
+    "css": "tailwindcss -i ./client/tailwind.css -o ./hosted/tailwind.css",
+    "build": "npm run css && webpack",
     "webpack": "webpack",
     "webpackWatch": "webpack watch",
     "nodemon": "nodemon -e js,html,css --watch ./server --watch ./hosted ./server/app.js",
     "start": "node ./server/app.js",
-    "pretest": "eslint ./server",
+    "pretest": "eslint .",
     "test": "echo \"Tests complete\"",
-    "heroku-postbuild": "webpack"
+    "heroku-postbuild": "npm run build"
   },
   "keywords": [
     "Node",
@@ -39,12 +40,14 @@
     "@babel/core": "^8.1.2",
     "@babel/preset-react": "^8.0.1",
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/cli": "^4.3.5",
     "babel-loader": "^10.1.1",
     "eslint": "^10.0.0",
     "globals": "^17.3.0",
     "nodemon": "^3.1.10",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
     "webpack": "^5.102.1",
     "webpack-cli": "^6.0.1"
   }
