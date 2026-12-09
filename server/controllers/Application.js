@@ -1,5 +1,6 @@
 const models = require('../models');
 const { FREE_ACTIVE_LIMIT } = require('../limits.js');
+const { readOptionalFields } = require('../validation.js');
 
 const { Application, Account } = models;
 
@@ -62,6 +63,11 @@ const makeApplication = async (req, res) => {
     return res.status(400).json({ error: 'Invalid status!' });
   }
 
+  const { fields, error } = readOptionalFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
   try {
     if (status !== 'Rejected' && await isAtFreeLimit(owner)) {
       return res.status(403).json({ error: LIMIT_MESSAGE });
@@ -73,6 +79,7 @@ const makeApplication = async (req, res) => {
       status,
       order: await nextOrder(owner, status),
       owner,
+      ...fields,
     });
     await newApplication.save();
     return res.status(201).json(Application.toAPI(newApplication));
@@ -112,6 +119,11 @@ const updateApplication = async (req, res) => {
     return res.status(400).json({ error: 'Invalid status!' });
   }
 
+  const { fields, error } = readOptionalFields(req.body);
+  if (error) {
+    return res.status(400).json({ error });
+  }
+
   try {
     const application = await Application.findOne({ _id: id, owner }).exec();
     if (!application) {
@@ -132,6 +144,7 @@ const updateApplication = async (req, res) => {
     if (role !== undefined) application.role = role;
     if (status !== undefined) application.status = status;
     if (notes !== undefined) application.notes = notes;
+    Object.assign(application, fields);
 
     await application.save();
     return res.json(Application.toAPI(application));

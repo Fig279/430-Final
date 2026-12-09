@@ -59,8 +59,10 @@ const ApplicationSchema = new mongoose.Schema({
     type: [ContactSchema],
     default: [],
   },
+  // defaults to when the card was created
   appliedDate: {
     type: Date,
+    default: Date.now,
   },
   followUpDate: {
     type: Date,
@@ -90,7 +92,8 @@ ApplicationSchema.statics.toAPI = (doc) => ({
   order: doc.order,
   notes: doc.notes,
   contacts: doc.contacts,
-  appliedDate: doc.appliedDate,
+  // older cards were saved before the default existed
+  appliedDate: doc.appliedDate || doc.createdDate,
   followUpDate: doc.followUpDate,
   createdDate: doc.createdDate,
 });

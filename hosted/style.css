@@ -380,3 +380,62 @@ nav a:visited {
     width: 24px;
     text-align: right;
 }
+
+/* optional details, dates and contacts */
+.dateField {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 0.75em;
+    color: #52606d;
+}
+
+.dateField input[type="date"] {
+    padding: 6px 8px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 1.2em;
+    color: #1f2933;
+}
+
+.cardMeta {
+    margin: 4px 0 0;
+    font-size: 0.8em;
+    color: #616e7c;
+}
+
+.cardMeta.followUp {
+    color: #92400e;
+}
+
+.cardContact {
+    display: flex;
+    flex-direction: column;
+    margin: 6px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid #e4e7eb;
+    font-size: 0.8em;
+    color: #3e4c59;
+}
+
+.contactsEditor {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.editLabel {
+    margin: 4px 0 0;
+    font-size: 0.8em;
+    color: #52606d;
+}
+
+.contactRow {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    background: #f4f5f7;
+    border-radius: 6px;
+}
