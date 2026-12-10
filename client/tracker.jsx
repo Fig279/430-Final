@@ -13,12 +13,14 @@ const App = () => {
     const [applications, setApplications] = useState([]);
     const [account, setAccount] = useState(null);
 
+    // fetch the user's applications
     const loadApplications = async () => {
         const response = await fetch('/getApplications');
         const data = await response.json();
         setApplications(data.applications || []);
     };
 
+    // fetch plan info
     const loadAccount = async () => {
         const response = await fetch('/getAccountInfo');
         setAccount(await response.json());
@@ -77,6 +79,7 @@ const App = () => {
         });
     };
 
+    // demo plan switch, reload the account after
     const togglePremium = () => {
         helper.hideError();
         helper.sendPost('/togglePremium', {}, (result) => {
@@ -138,6 +141,7 @@ const App = () => {
     );
 };
 
+// mount the app
 const init = () => {
     const root = createRoot(document.getElementById('app'));
     root.render( <App /> );

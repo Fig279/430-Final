@@ -9,6 +9,7 @@ const PasswordForm = () => {
     const [newPass2, setNewPass2] = useState('');
     const [message, setMessage] = useState('');
 
+    // check fields, then post the password change
     const handleSubmit = (e) => {
         e.preventDefault();
         helper.hideError();

@@ -38,6 +38,7 @@ const ApplicationCard = (props) => {
         setEditing(true);
     };
 
+    // send the edited fields up, the card leaves edit mode when saved
     const save = () => {
         const changes = {
             id: application._id, company, role, status, notes, appliedDate, followUpDate, contacts,

@@ -1,15 +1,10 @@
-/* Takes in an error message. Sets the error message up in html, and
-   displays it to the user. Will be hidden by other events that could
-   end in an error.
-*/
+// show an error message in the banner
 const handleError = (message) => {
   document.getElementById('errorMessage').textContent = message;
   document.getElementById('errorBanner').classList.remove('hidden');
 };
 
-/* Sends post requests to the server using fetch. Will look for various
-   entries in the response JSON object, and will handle them appropriately.
-*/
+// post json with fetch, then handle redirect, error and the optional handler
 const sendPost = async (url, data, handler) => {
     const response = await fetch(url, {
         method: 'POST',
@@ -36,7 +31,7 @@ const sendPost = async (url, data, handler) => {
     }
 };
 
-// hide the error popup
+// hide the error banner
 const hideError = () => {
     document.getElementById('errorBanner').classList.add('hidden');
 };

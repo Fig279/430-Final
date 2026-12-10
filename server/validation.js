@@ -16,6 +16,7 @@ const readContacts = (value) => {
     return null;
   }
 
+  // trimmed string, empty when missing
   const text = (field) => (field ? `${field}`.trim() : '');
   const rows = value
     .filter((row) => row && typeof row === 'object')

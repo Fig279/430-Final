@@ -1,7 +1,7 @@
 const controllers = require('./controllers');
 const mid = require('./middleware');
 
-// Maps each URL and HTTP method to its controller function.
+// maps each url and method to its controller
 const router = (app) => {
   app.get('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.loginPage);
   app.post('/login', mid.requiresSecure, mid.requiresLogout, controllers.Account.login);

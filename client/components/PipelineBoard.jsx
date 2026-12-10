@@ -8,6 +8,7 @@ const PipelineBoard = (props) => {
     const [draggingId, setDraggingId] = useState(null);
     const [overStatus, setOverStatus] = useState(null);
 
+    // reset the drag highlight and dragged card
     const clearDrag = () => {
         setDraggingId(null);
         setOverStatus(null);
@@ -31,6 +32,7 @@ const PipelineBoard = (props) => {
         }).length;
     };
 
+    // move the dropped card to this column and position
     const handleDrop = (e, status) => {
         e.preventDefault();
         const id = e.dataTransfer.getData('application/x-job-card');

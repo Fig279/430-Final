@@ -23,6 +23,7 @@ const StatsPanel = (props) => {
         );
     }
 
+    // how many applications have this status
     const countFor = (status) => applications.filter((app) => app.status === status).length;
     const total = applications.length;
 

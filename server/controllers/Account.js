@@ -6,18 +6,18 @@ const Account = models.Account;
 // missing fields become empty strings instead of the text "undefined"
 const cleanString = (value) => (value ? `${value}`.trim() : '');
 
-// Render the login page.
+// render the login page
 const loginPage = (req, res) => {
   return res.render('login');
 };
 
-// Destroy the session and send the user back to the login page.
+// end the session and go back to login
 const logout = (req, res) => {
   req.session.destroy();
   res.redirect('/');
 };
 
-// Check the login info and, if it is valid, store the account in the session.
+// check credentials and store the account in the session
 const login = (req, res) => {
   const username = cleanString(req.body.username);
   const pass = cleanString(req.body.pass);
@@ -37,7 +37,7 @@ const login = (req, res) => {
   });
 };
 
-// Validate the signup info, hash the password, save the account, and log the user in.
+// validate signup, hash the password, save and log in
 const signup = async (req, res) => {
   const username = cleanString(req.body.username);
   const pass = cleanString(req.body.pass);

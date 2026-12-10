@@ -12,6 +12,7 @@ const ApplicationForm = (props) => {
     const [appliedDate, setAppliedDate] = useState(todayInputValue());
     const [followUpDate, setFollowUpDate] = useState('');
 
+    // check required fields, then post the new application
     const handleSubmit = (e) => {
         e.preventDefault();
         helper.hideError();

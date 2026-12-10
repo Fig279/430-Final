@@ -34,7 +34,7 @@ const nextOrder = async (ownerId, status) => {
   return last ? last.order + 1 : 0;
 };
 
-// write ids into a column in the given order, order becomes 0, 1, 2...
+// write ids into a column in the given order, order restarts at 0
 const saveColumnOrder = (ownerId, status, orderedIds) => Application.bulkWrite(
   orderedIds.map((id, index) => ({
     updateOne: {

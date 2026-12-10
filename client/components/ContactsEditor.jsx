@@ -6,6 +6,7 @@ const EMPTY_CONTACT = {name: '', title: '', email: '', phone: ''};
 const ContactsEditor = (props) => {
     const contacts = props.contacts;
 
+    // change one field on one contact
     const updateContact = (index, field, value) => {
         props.onChange(contacts.map((contact, i) => (
             i === index ? {...contact, [field]: value} : contact
